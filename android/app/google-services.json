@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "610692583690",
+    "project_id": "pu-pothohar-smart-campus",
+    "storage_bucket": "pu-pothohar-smart-campus.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:610692583690:android:ab68d98ff57c34bd306af3",
+        "android_client_info": {
+          "package_name": "com.example.pu_pothohar_smart_campus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyArJ7hWEepQALZywkrjXwb3yiO78EoGy4s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:610692583690:android:52172b1fd768d63b306af3",
+        "android_client_info": {
+          "package_name": "com.example.pu_smart_campus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyArJ7hWEepQALZywkrjXwb3yiO78EoGy4s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

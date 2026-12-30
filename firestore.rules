@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        get(/databases/$(db)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    function isStaff() {
+      return isAdmin() || get(/databases/$(db)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+    }
+    match /{col}/{id} {
+      allow read: if col in ['announcements','assignments','events','timetables','faculty','departments','subjects','campus_contacts','academic_calendar','study_materials','faqs'] && request.auth != null;
+      allow write: if col in ['announcements','assignments','events','timetables','faculty','departments','subjects','campus_contacts','academic_calendar','study_materials','faqs'] && isAdmin();
+    }
+    match /complaints/{id} {
+      allow read: if request.auth != null && (resource.data.owner == request.auth.uid || isAdmin());
+      allow create: if request.auth != null && request.resource.data.status == 'Submitted'
+        && request.resource.data.get('owner', request.auth.uid) == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+    match /submissions/{id} {
+      allow read: if request.auth != null && (resource.data.owner == request.auth.uid || isAdmin());
+      allow create: if request.auth != null && request.resource.data.status == 'Submitted'
+        && request.resource.data.get('owner', request.auth.uid) == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+    match /lost_found/{id} {
+      allow read: if request.auth != null && (resource.data.owner == request.auth.uid
+        || resource.data.status == 'Approved' || isAdmin());
+      allow create: if request.auth != null && request.resource.data.status == 'Pending'
+        && request.resource.data.owner == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+    match /attendance/{id} {
+      allow read: if request.auth != null && (resource.data.student == request.auth.uid || isStaff());
+      allow create, update: if isStaff()
+        && request.resource.data.status in ['Present','Absent','Leave'];
+    }
+    match /users/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin()
+        || (isStaff() && resource.data.role == 'student'));
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.role == 'student'
+        && request.resource.data.keys().hasOnly(['name','email','department','semester','role']);
+      allow update: if request.auth != null && (isAdmin() || (request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])));
+      allow delete: if isAdmin();
+    }
+  }
+}

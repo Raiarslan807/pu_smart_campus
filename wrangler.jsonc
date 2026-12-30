@@ -1,0 +1,13 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pusmartcampus",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-30",
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.8-flash"
+  },
+  "observability": {
+    "enabled": false
+  }
+}
